@@ -15,11 +15,26 @@ import {
   Target, 
   Handshake, 
   UserCheck, 
-  Crosshair 
+  Crosshair,
+  Send,
+  Cloud,
+  Camera,
+  ShieldCheck,
+  Network
 } from 'lucide-react';
 import { Link, useRouter } from '../router';
 import { companyInfo, heroPillars, servicesData, processSteps, portfolioProjects, aiBotKnowledge } from '../data/content';
 import ProofReferencesSection from '../components/ProofReferencesSection';
+
+const svcIconMap = {
+  Code2: Code2,
+  CodeXml: Code2,
+  Network: Network,
+  Camera: Camera,
+  ShieldCheck: ShieldCheck,
+  Cloud: Cloud,
+  Rocket: Rocket,
+};
 
 /* ── small helpers ──────────────────────────────────── */
 const SectionPill = ({ color = 'blue', children }) => (
@@ -219,29 +234,79 @@ export default function HomePage({ onOpenQuote }) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {servicesData.map((svc, i) => (
-              <div key={svc.id}
-                className="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-[#1565C0] hover:shadow-2xl shadow-sm transition-all duration-300 flex flex-col hover:-translate-y-1">
-                {/* Image */}
-                <div className="relative h-44 overflow-hidden">
-                  <img src={svc.image} alt={svc.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B2A6B]/70 to-transparent"/>
-                  <span className="absolute top-3 right-3 bg-[#FBBF24] text-slate-950 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                    {svc.badge}
-                  </span>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+            {servicesData.slice(0, 4).map((svc) => {
+              const IconComponent = svcIconMap[svc.icon] || Code2;
+              return (
+                <div
+                  key={svc.id}
+                  className="group bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col sm:flex-row gap-5 items-stretch"
+                >
+                  {/* Left: Image container with rounded inner corners */}
+                  <div className="w-full sm:w-[46%] h-56 sm:h-auto min-h-[220px] rounded-2xl overflow-hidden shrink-0 relative bg-slate-100">
+                    <img
+                      src={svc.image}
+                      alt={svc.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    {svc.badge && (
+                      <span className="absolute top-3 left-3 bg-[#FBBF24] text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-sm">
+                        {svc.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Right: Content container */}
+                  <div className="flex flex-col justify-between flex-grow py-1">
+                    <div>
+                      {/* Icon + Title Header */}
+                      <div className="flex items-center gap-3 mb-2.5">
+                        <div className="w-10 h-10 rounded-xl bg-[#1565C0] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-[#0B2A6B] transition-colors">
+                          <IconComponent className="w-5 h-5" />
+                        </div>
+                        <h3 className="text-lg sm:text-xl font-black text-[#0B2A6B] leading-snug group-hover:text-[#1565C0] transition-colors">
+                          {svc.title}
+                        </h3>
+                      </div>
+
+                      {/* Description */}
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3 line-clamp-3">
+                        {svc.fullDesc || svc.shortDesc}
+                      </p>
+
+                      {/* 3 Key features with green checkmarks */}
+                      <ul className="space-y-1.5 mb-4">
+                        {svc.features.slice(0, 3).map((f) => (
+                          <li key={f} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                            <span className="truncate">{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Bottom Action buttons */}
+                    <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 mt-auto">
+                      <Link
+                        to="services"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-blue-50 text-[#1565C0] hover:bg-[#1565C0] hover:text-white transition-all cursor-pointer shadow-2xs"
+                      >
+                        <span>Voir les détails</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+
+                      <button
+                        onClick={() => onOpenQuote(svc)}
+                        className="inline-flex items-center gap-1.5 text-xs font-black px-4 py-2.5 rounded-xl bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 transition-all active:scale-95 cursor-pointer shadow-sm hover:shadow"
+                      >
+                        <Send className="w-3.5 h-3.5" />
+                        <span>Demander un devis</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
-                {/* Body */}
-                <div className="p-5 flex flex-col flex-grow">
-                  <h3 className="text-base font-bold text-[#0B2A6B] mb-2 group-hover:text-[#1565C0] transition-colors">{svc.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed flex-grow mb-4">{svc.shortDesc}</p>
-                  <Link to="services"
-                    className="flex items-center gap-1 text-xs font-bold text-[#1565C0] group-hover:gap-2 transition-all">
-                    En savoir plus <ArrowRight className="w-3.5 h-3.5"/>
-                  </Link>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

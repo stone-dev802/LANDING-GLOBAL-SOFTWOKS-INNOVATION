@@ -1,84 +1,138 @@
 import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, X } from 'lucide-react';
+import { 
+  ArrowRight, 
+  CheckCircle2, 
+  X, 
+  Send,
+  Code2, 
+  Network, 
+  Camera, 
+  ShieldCheck, 
+  Cloud, 
+  Rocket, 
+  Cpu, 
+  BarChart3, 
+  Wrench, 
+  GraduationCap 
+} from 'lucide-react';
 import { servicesData } from '../data/content';
 
-const SectionPill = ({ color = 'blue', children }) => (
-  <span className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest mb-5
-    ${color === 'amber' ? 'bg-amber-100 text-amber-900' : 'bg-blue-100 text-blue-900'}`}>
-    <span className={`w-1.5 h-1.5 rounded-full ${color === 'amber' ? 'bg-amber-500' : 'bg-blue-600'}`}/>
-    {children}
-  </span>
-);
+const iconMap = {
+  Code2: Code2,
+  CodeXml: Code2,
+  Network: Network,
+  Camera: Camera,
+  ShieldCheck: ShieldCheck,
+  Cloud: Cloud,
+  Rocket: Rocket,
+  Cpu: Cpu,
+  BarChart3: BarChart3,
+  Wrench: Wrench,
+  GraduationCap: GraduationCap,
+};
 
 export default function ServicesPage({ onOpenQuote }) {
   const [selectedService, setSelectedService] = useState(null);
 
   return (
-    <div className="pt-24">
+    <div className="pt-20 bg-slate-50/70 min-h-screen relative overflow-hidden">
+      {/* Decorative corner waves */}
+      <div className="absolute top-0 left-0 w-48 sm:w-64 h-48 sm:h-64 bg-gradient-to-br from-[#0B2A6B]/15 via-sky-400/10 to-transparent rounded-br-[120px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-48 sm:w-64 h-48 sm:h-64 bg-gradient-to-bl from-[#FBBF24]/20 via-amber-200/10 to-transparent rounded-bl-[120px] pointer-events-none" />
 
-      {/* ── Page Hero ── */}
-      <section className="relative py-24 overflow-hidden bg-[#0B2A6B]">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&q=80"
-               alt="Services" className="w-full h-full object-cover opacity-15"/>
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B2A6B] to-[#0B2A6B]/60"/>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white text-center">
-          <SectionPill>Nos services</SectionPill>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6">
-            Une expertise complète<br/>pour <span className="text-[#FBBF24]">tous vos projets</span>
-          </h1>
-          <p className="text-slate-300 text-lg max-w-2xl mx-auto">
-            Nous vous accompagnons de la conception à la mise en production avec des solutions innovantes, fiables et sécurisées, adaptées à vos besoins.
+      {/* ── Section Header matching design ── */}
+      <section className="pt-10 pb-12 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="inline-flex items-center justify-center gap-3 sm:gap-4 mb-3">
+            <span className="w-8 sm:w-14 h-1 bg-[#FBBF24] rounded-full" />
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B2A6B] tracking-tight">
+              Nos Services
+            </h1>
+            <span className="w-8 sm:w-14 h-1 bg-[#FBBF24] rounded-full" />
+          </div>
+          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-medium">
+            Des solutions innovantes pour propulser votre entreprise vers l'excellence
           </p>
         </div>
       </section>
 
-      {/* ── All 8 Services ── */}
-      <section className="py-20 bg-slate-50">
+      {/* ── Services 2-column Grid with horizontal split cards ── */}
+      <section className="pb-24 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {servicesData.map((svc, i) => (
-              <div key={svc.id}
-                className="group bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-[#1565C0] hover:shadow-2xl shadow-sm transition-all duration-300 flex flex-col md:flex-row">
-                {/* Image side */}
-                <div className="relative md:w-64 h-52 md:h-auto shrink-0 overflow-hidden">
-                  <img src={svc.image} alt={svc.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0B2A6B]/20"/>
-                  <span className="absolute top-3 left-3 bg-[#FBBF24] text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">{svc.badge}</span>
-                </div>
-                {/* Text side */}
-                <div className="p-6 flex flex-col justify-between flex-grow">
-                  <div>
-                    <h3 className="text-lg font-black text-[#0B2A6B] mb-2 group-hover:text-[#1565C0] transition-colors">{svc.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">{svc.fullDesc}</p>
-                    <ul className="space-y-1.5 mb-4">
-                      {svc.features.slice(0, 3).map((f) => (
-                        <li key={f} className="flex items-start gap-2 text-xs text-slate-700">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5"/>
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+            {servicesData.map((svc) => {
+              const IconComponent = iconMap[svc.icon] || Code2;
+
+              return (
+                <div
+                  key={svc.id}
+                  className="group bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col sm:flex-row gap-5 items-stretch"
+                >
+                  {/* Left: Image container with rounded inner corners */}
+                  <div className="w-full sm:w-[46%] h-56 sm:h-auto min-h-[220px] rounded-2xl overflow-hidden shrink-0 relative bg-slate-100">
+                    <img
+                      src={svc.image}
+                      alt={svc.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    {svc.badge && (
+                      <span className="absolute top-3 left-3 bg-[#FBBF24] text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-sm">
+                        {svc.badge}
+                      </span>
+                    )}
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-slate-100">
-                    <button
-                      onClick={() => setSelectedService(svc)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl bg-blue-50 text-[#1565C0] hover:bg-[#1565C0] hover:text-white transition-all cursor-pointer shadow-2xs"
-                    >
-                      <span>Voir les détails</span>
-                      <ArrowRight className="w-3.5 h-3.5"/>
-                    </button>
-                    <button
-                      onClick={() => onOpenQuote(svc)}
-                      className="ml-auto text-xs font-black bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 px-4 py-2 rounded-full transition-all active:scale-95 cursor-pointer shadow-sm hover:shadow-md"
-                    >
-                      Demander un devis
-                    </button>
+
+                  {/* Right: Content container */}
+                  <div className="flex flex-col justify-between flex-grow py-1">
+                    <div>
+                      {/* Icon + Title Header */}
+                      <div className="flex items-center gap-3 mb-2.5">
+                        <div className="w-10 h-10 rounded-xl bg-[#1565C0] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-[#0B2A6B] transition-colors">
+                          <IconComponent className="w-5 h-5" />
+                        </div>
+                        <h3 className="text-lg sm:text-xl font-black text-[#0B2A6B] leading-snug group-hover:text-[#1565C0] transition-colors">
+                          {svc.title}
+                        </h3>
+                      </div>
+
+                      {/* Description */}
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3 line-clamp-3">
+                        {svc.fullDesc || svc.shortDesc}
+                      </p>
+
+                      {/* 3 Key features with green checkmarks */}
+                      <ul className="space-y-1.5 mb-4">
+                        {svc.features.slice(0, 3).map((f) => (
+                          <li key={f} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                            <span className="truncate">{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Bottom Action buttons */}
+                    <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 mt-auto">
+                      <button
+                        onClick={() => setSelectedService(svc)}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-blue-50 text-[#1565C0] hover:bg-[#1565C0] hover:text-white transition-all cursor-pointer shadow-2xs"
+                      >
+                        <span>Voir les détails</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+
+                      <button
+                        onClick={() => onOpenQuote(svc)}
+                        className="inline-flex items-center gap-1.5 text-xs font-black px-4 py-2.5 rounded-xl bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 transition-all active:scale-95 cursor-pointer shadow-sm hover:shadow"
+                      >
+                        <Send className="w-3.5 h-3.5" />
+                        <span>Demander un devis</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -86,12 +140,14 @@ export default function ServicesPage({ onOpenQuote }) {
       {/* Modal service details */}
       {selectedService && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+          <div className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-in fade-in zoom-in-95 duration-200">
             <div className="relative h-56 overflow-hidden rounded-t-3xl">
               <img src={selectedService.image} alt={selectedService.title} className="w-full h-full object-cover"/>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B2A6B]/80 to-transparent"/>
-              <button onClick={() => setSelectedService(null)}
-                className="absolute top-4 right-4 w-9 h-9 bg-white/20 hover:bg-white/40 text-white rounded-full flex items-center justify-center backdrop-blur-sm transition-colors">
+              <button 
+                onClick={() => setSelectedService(null)}
+                className="absolute top-4 right-4 w-9 h-9 bg-white/20 hover:bg-white/40 text-white rounded-full flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer"
+              >
                 <X className="w-5 h-5"/>
               </button>
               <div className="absolute bottom-4 left-6">
@@ -112,7 +168,8 @@ export default function ServicesPage({ onOpenQuote }) {
               </ul>
               <button
                 onClick={() => { setSelectedService(null); onOpenQuote(selectedService); }}
-                className="w-full bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 font-black py-3.5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                className="w-full bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 font-black py-3.5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-95"
+              >
                 Demander un devis pour ce service <ArrowRight className="w-4 h-4"/>
               </button>
             </div>
