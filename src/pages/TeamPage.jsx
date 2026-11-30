@@ -14,28 +14,23 @@ export default function TeamPage({ onOpenQuote }) {
   const [selectedMember, setSelectedMember] = useState(null);
 
   return (
-    <div className="pt-24">
+    <div className="pt-28 bg-slate-50/70 min-h-screen relative overflow-hidden">
 
-      {/* Hero */}
-      <section className="relative py-24 bg-[#0B2A6B] overflow-hidden">
-        <div className="absolute inset-0">
-          <img 
-            src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1600&q=80"
-            alt="Notre équipe" 
-            className="w-full h-full object-cover opacity-20"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B2A6B]/90 via-[#0B2A6B]/95 to-[#0B2A6B]" />
-        
-        {/* Subtle decorative glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Decorative corner blobs */}
+      <div className="absolute top-0 left-0 w-56 h-56 bg-gradient-to-br from-[#0B2A6B]/12 via-sky-400/8 to-transparent rounded-br-[120px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-56 h-56 bg-gradient-to-bl from-[#FBBF24]/18 via-amber-200/8 to-transparent rounded-bl-[120px] pointer-events-none" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-          <SectionPill>Notre équipe</SectionPill>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-4 tracking-tight">
-            Des experts à votre <span className="text-[#FBBF24]">service</span>
-          </h1>
-          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      {/* Page Header — same style as Services */}
+      <section className="pt-10 pb-10 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="inline-flex items-center justify-center gap-4 mb-3">
+            <span className="w-10 sm:w-16 h-1 bg-[#FBBF24] rounded-full" />
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B2A6B] tracking-tight">
+              Notre Équipe
+            </h1>
+            <span className="w-10 sm:w-16 h-1 bg-[#FBBF24] rounded-full" />
+          </div>
+          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-medium">
             Une équipe pluridisciplinaire d'ingénieurs et de passionnés, dédiée à transformer vos défis technologiques en succès durables.
           </p>
         </div>
