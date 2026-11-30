@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Mail, Phone, Clock, Send, CheckCircle, ArrowRight, MessageCircle, Loader2 } from 'lucide-react';
+import { MapPin, Mail, Phone, Clock, Send, CheckCircle, ArrowRight, MessageCircle, Loader2, ShieldCheck } from 'lucide-react';
 import { companyInfo } from '../data/content';
 
 const SectionPill = ({ children }) => (
@@ -42,7 +42,7 @@ export default function ContactPage({ onOpenQuote }) {
   };
 
   const getWhatsAppUrl = () => {
-    const text = `*Bonjour Global Softworks Innovation !*\n\nJe vous contacte depuis le formulaire de votre site web :\n\n👤 *Nom :* ${form.name}\n📧 *Email :* ${form.email}\n📱 *Téléphone :* ${form.phone}\n📌 *Sujet :* ${form.subject || 'Non précisé'}\n💬 *Message :* ${form.message}`;
+    const text = `*Bonjour Global Softworks Innovation !*\n\nJe vous contacte depuis le formulaire de votre site web :\n\n- *Nom :* ${form.name}\n- *Email :* ${form.email}\n- *Téléphone :* ${form.phone}\n- *Sujet :* ${form.subject || 'Non précisé'}\n- *Message :* ${form.message}`;
     return `https://wa.me/237691862447?text=${encodeURIComponent(text)}`;
   };
 
@@ -222,7 +222,10 @@ export default function ContactPage({ onOpenQuote }) {
                           </>
                         )}
                       </button>
-                      <p className="text-center text-xs text-slate-400">🔒 Vos données sont confidentielles. Aucun spam.</p>
+                      <p className="text-center text-xs text-slate-400 flex items-center justify-center gap-1.5">
+                        <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
+                        <span>Vos données sont confidentielles. Aucun spam.</span>
+                      </p>
                     </form>
                   </>
                 )}

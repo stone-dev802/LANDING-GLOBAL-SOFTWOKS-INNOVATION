@@ -129,8 +129,9 @@ export default function Navbar({ onOpenQuote }) {
             </Link>
           ))}
           <a href={`tel:${companyInfo.phone}`}
-             className="block text-center text-sm text-slate-500 mt-3 pt-3 border-t border-slate-100">
-            📞 {companyInfo.phone}
+             className="flex items-center justify-center gap-1.5 text-center text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100 font-medium">
+            <Phone className="w-3.5 h-3.5 text-[#1565C0]" />
+            <span>{companyInfo.phone}</span>
           </a>
         </div>
       )}

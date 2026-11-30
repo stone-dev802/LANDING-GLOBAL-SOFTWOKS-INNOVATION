@@ -20,7 +20,12 @@ import {
   Cloud,
   Camera,
   ShieldCheck,
-  Network
+  Network,
+  Lightbulb,
+  ClipboardCheck,
+  Settings,
+  Bot,
+  Sparkles
 } from 'lucide-react';
 import { Link, useRouter } from '../router';
 import { companyInfo, heroPillars, servicesData, processSteps, portfolioProjects, aiBotKnowledge } from '../data/content';
@@ -389,9 +394,10 @@ export default function HomePage({ onOpenQuote }) {
                     {step.number}
                   </span>
                   <div className="w-12 h-12 rounded-xl bg-[#FBBF24]/10 group-hover:bg-[#FBBF24] text-[#D97706] group-hover:text-slate-950 flex items-center justify-center transition-all shadow-sm">
-                    <span className="text-xl">
-                      {step.number === '01' ? '💡' : step.number === '02' ? '📋' : step.number === '03' ? '⚙️' : '🚀'}
-                    </span>
+                    {step.number === '01' && <Lightbulb className="w-5 h-5" />}
+                    {step.number === '02' && <ClipboardCheck className="w-5 h-5" />}
+                    {step.number === '03' && <Settings className="w-5 h-5" />}
+                    {step.number === '04' && <Rocket className="w-5 h-5" />}
                   </div>
                 </div>
                 <h3 className="font-bold text-[#0B2A6B] text-base mb-2 group-hover:text-[#1565C0] transition-colors">{step.title}</h3>
@@ -528,15 +534,17 @@ function AiStrip({ onOpenQuote }) {
           <div className="relative z-10 p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div className="text-white">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950 border border-sky-800 text-sky-300 text-[11px] font-bold mb-4">
-                ✨ IA intégrée à votre site
+                <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+                <span>IA intégrée à votre site</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black mb-3">Votre assistant IA disponible 24h/24</h2>
               <p className="text-slate-300 text-sm">
                 Posez vos questions sur nos services, tarifs ou délais et obtenez une réponse instantanée.
               </p>
               {response && (
-                <div className="mt-5 p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200 leading-relaxed">
-                  🤖 {response}
+                <div className="mt-5 p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200 leading-relaxed flex items-start gap-2.5">
+                  <Bot className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>{response}</span>
                 </div>
               )}
             </div>

@@ -8,7 +8,8 @@ import {
   ShieldCheck, 
   Bot, 
   CheckCircle2,
-  Sparkles
+  Sparkles,
+  X
 } from 'lucide-react';
 import { portfolioProjects } from '../data/content';
 
@@ -162,8 +163,9 @@ export default function PortfolioSection({ onOpenQuote }) {
             <button
               onClick={() => setSelectedProject(null)}
               className="absolute top-5 right-5 text-slate-400 hover:text-slate-700 p-2 rounded-full hover:bg-slate-100 transition-colors"
+              aria-label="Fermer"
             >
-              ✕
+              <X className="w-5 h-5" />
             </button>
 
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-semibold mb-4">

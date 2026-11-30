@@ -125,8 +125,9 @@ export default function Hero({ onOpenQuote }) {
                     uptime: <span className="text-sky-300">"99.98% Guaranteed"</span>
                   </div>
                   <div>{`});`}</div>
-                  <div className="text-emerald-400 mt-2">
-                    ✓ System initialized. Ready to deploy.
+                  <div className="text-emerald-400 mt-2 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>System initialized. Ready to deploy.</span>
                   </div>
                 </div>
 

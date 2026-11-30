@@ -1,5 +1,17 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Target, Lightbulb, Globe } from 'lucide-react';
+import { 
+  ArrowRight, 
+  CheckCircle2, 
+  Target, 
+  Lightbulb, 
+  Globe,
+  Handshake,
+  ShieldCheck,
+  Zap,
+  ClipboardCheck,
+  Settings,
+  Rocket
+} from 'lucide-react';
 import { companyInfo, processSteps } from '../data/content';
 
 const SectionPill = ({ color = 'blue', children }) => (
@@ -11,10 +23,10 @@ const SectionPill = ({ color = 'blue', children }) => (
 );
 
 const values = [
-  { icon: '🎯', title: 'Excellence', desc: "Nous ne livrons que des solutions que nous serions fiers de signer de notre nom." },
-  { icon: '🤝', title: 'Partenariat', desc: "Nous ne sommes pas des prestataires, mais des partenaires de long terme de votre transformation." },
-  { icon: '🔒', title: 'Intégrité', desc: "Transparence totale sur les délais, les coûts et les défis techniques rencontrés." },
-  { icon: '🚀', title: 'Innovation', desc: "Nous intégrons en permanence les dernières technologies pour vous offrir un avantage compétitif." },
+  { icon: Target, title: 'Excellence', desc: "Nous ne livrons que des solutions que nous serions fiers de signer de notre nom." },
+  { icon: Handshake, title: 'Partenariat', desc: "Nous ne sommes pas des prestataires, mais des partenaires de long terme de votre transformation." },
+  { icon: ShieldCheck, title: 'Intégrité', desc: "Transparence totale sur les délais, les coûts et les défis techniques rencontrés." },
+  { icon: Zap, title: 'Innovation', desc: "Nous intégrons en permanence les dernières technologies pour vous offrir un avantage compétitif." },
 ];
 
 export default function AboutPage({ onOpenQuote }) {
@@ -110,7 +122,9 @@ export default function AboutPage({ onOpenQuote }) {
             {values.map((v) => (
               <div key={v.title}
                 className="bg-white rounded-2xl p-7 border border-slate-200 hover:border-[#1565C0] hover:shadow-xl transition-all group text-center">
-                <div className="text-4xl mb-4">{v.icon}</div>
+                <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-blue-50 text-[#1565C0] group-hover:bg-[#1565C0] group-hover:text-white flex items-center justify-center transition-colors shadow-xs">
+                  <v.icon className="w-7 h-7" />
+                </div>
                 <h3 className="font-black text-[#0B2A6B] text-lg mb-2 group-hover:text-[#1565C0] transition-colors">{v.title}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">{v.desc}</p>
               </div>
@@ -132,8 +146,11 @@ export default function AboutPage({ onOpenQuote }) {
             {processSteps.map((step, i) => (
               <div key={step.number}
                 className="relative bg-slate-50 rounded-2xl p-7 border border-slate-200 hover:border-[#FBBF24] hover:shadow-lg group transition-all text-center">
-                <div className="text-5xl mb-3">
-                  {step.number === '01' ? '💡' : step.number === '02' ? '📋' : step.number === '03' ? '⚙️' : '🚀'}
+                <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#FBBF24]/10 group-hover:bg-[#FBBF24] text-[#D97706] group-hover:text-slate-950 flex items-center justify-center transition-all shadow-xs">
+                  {step.number === '01' && <Lightbulb className="w-7 h-7" />}
+                  {step.number === '02' && <ClipboardCheck className="w-7 h-7" />}
+                  {step.number === '03' && <Settings className="w-7 h-7" />}
+                  {step.number === '04' && <Rocket className="w-7 h-7" />}
                 </div>
                 <div className="text-2xl font-black text-slate-200 group-hover:text-[#FBBF24] transition-colors mb-2">{step.number}</div>
                 <h3 className="font-bold text-[#0B2A6B] text-base mb-2">{step.title}</h3>

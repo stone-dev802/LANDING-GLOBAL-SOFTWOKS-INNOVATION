@@ -116,7 +116,7 @@ export default function QuoteModal({ isOpen, onClose, preselectedService }) {
   };
 
   const getWhatsAppUrl = () => {
-    const text = `*Bonjour Global Softworks Innovation !*\n\nJe viens de soumettre une demande de devis sur votre site :\n\n👤 *Nom :* ${form.name}\n🏢 *Entreprise :* ${form.company || 'N/A'}\n📧 *Email :* ${form.email}\n📱 *Tél :* ${form.phone}\n🛠️ *Services :* ${form.services.join(', ') || 'N/A'}\n💰 *Budget :* ${form.budget}\n📝 *Projet :* ${form.message}`;
+    const text = `*Bonjour Global Softworks Innovation !*\n\nJe viens de soumettre une demande de devis sur votre site :\n\n- *Nom :* ${form.name}\n- *Entreprise :* ${form.company || 'N/A'}\n- *Email :* ${form.email}\n- *Tél :* ${form.phone}\n- *Services :* ${form.services.join(', ') || 'N/A'}\n- *Budget :* ${form.budget}\n- *Projet :* ${form.message}`;
     return `https://wa.me/237691862447?text=${encodeURIComponent(text)}`;
   };
 
