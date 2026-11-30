@@ -17,6 +17,7 @@ export default function Navbar({ onOpenQuote }) {
   const { currentPage } = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [showBanner, setShowBanner] = useState(true);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -28,6 +29,27 @@ export default function Navbar({ onOpenQuote }) {
     <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
       scrolled ? 'bg-white/95 backdrop-blur-lg shadow-lg shadow-slate-200/60' : 'bg-white shadow-sm'
     }`}>
+      {showBanner && (
+        <div className="bg-[#0B2A6B] text-white text-[11px] sm:text-xs py-1.5 px-4 border-b border-white/10">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div className="flex items-center justify-center gap-2 mx-auto text-center min-w-0">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FBBF24] text-slate-950 font-black text-[10px] uppercase tracking-wider shrink-0">
+                En construction
+              </span>
+              <span className="font-medium text-slate-100 truncate sm:whitespace-normal">
+                Site en cours de finalisation — Nouvelles fonctionnalités à venir. Nos équipes restent 100% disponibles !
+              </span>
+            </div>
+            <button
+              onClick={() => setShowBanner(false)}
+              aria-label="Fermer la bannière"
+              className="text-slate-300 hover:text-white p-0.5 rounded transition-colors shrink-0 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
         {/* ── Logo ── */}

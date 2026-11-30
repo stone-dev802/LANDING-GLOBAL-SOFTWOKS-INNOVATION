@@ -257,49 +257,49 @@ export default function HomePage({ onOpenQuote }) {
                   </div>
 
                   {/* Right: Content container */}
-                  <div className="flex flex-col justify-between flex-grow py-1">
-                    <div>
+                  <div className="flex flex-col justify-between flex-1 min-w-0 py-1">
+                    <div className="min-w-0">
                       {/* Icon + Title Header */}
                       <div className="flex items-center gap-3 mb-2.5">
                         <div className="w-10 h-10 rounded-xl bg-[#1565C0] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-[#0B2A6B] transition-colors">
                           <IconComponent className="w-5 h-5" />
                         </div>
-                        <h3 className="text-lg sm:text-xl font-black text-[#0B2A6B] leading-snug group-hover:text-[#1565C0] transition-colors">
+                        <h3 className="text-lg sm:text-xl font-black text-[#0B2A6B] leading-snug group-hover:text-[#1565C0] transition-colors break-words">
                           {svc.title}
                         </h3>
                       </div>
 
                       {/* Description */}
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3 line-clamp-3">
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3 line-clamp-3 break-words">
                         {svc.fullDesc || svc.shortDesc}
                       </p>
 
                       {/* 3 Key features with green checkmarks */}
                       <ul className="space-y-1.5 mb-4">
                         {svc.features.slice(0, 3).map((f) => (
-                          <li key={f} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                            <span className="truncate">{f}</span>
+                          <li key={f} className="flex items-start gap-2 text-xs font-semibold text-slate-700 min-w-0">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                            <span className="leading-snug line-clamp-1">{f}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
                     {/* Bottom Action buttons */}
-                    <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 mt-auto">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 mt-auto">
                       <Link
                         to="services"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-blue-50 text-[#1565C0] hover:bg-[#1565C0] hover:text-white transition-all cursor-pointer shadow-2xs"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl bg-blue-50 text-[#1565C0] hover:bg-[#1565C0] hover:text-white transition-all cursor-pointer shadow-2xs whitespace-nowrap"
                       >
                         <span>Voir les détails</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                       </Link>
 
                       <button
                         onClick={() => onOpenQuote(svc)}
-                        className="inline-flex items-center gap-1.5 text-xs font-black px-4 py-2.5 rounded-xl bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 transition-all active:scale-95 cursor-pointer shadow-sm hover:shadow"
+                        className="inline-flex items-center gap-1.5 text-xs font-black px-3.5 py-2 rounded-xl bg-[#FBBF24] hover:bg-[#F59E0B] text-slate-950 transition-all active:scale-95 cursor-pointer shadow-sm hover:shadow whitespace-nowrap"
                       >
-                        <Send className="w-3.5 h-3.5" />
+                        <Send className="w-3.5 h-3.5 shrink-0" />
                         <span>Demander un devis</span>
                       </button>
                     </div>

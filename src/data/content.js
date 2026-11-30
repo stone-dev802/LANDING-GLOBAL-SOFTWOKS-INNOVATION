@@ -67,7 +67,7 @@ export const servicesData = [
     title: "Installation Caméras & Vidéosurveillance",
     shortDesc: "Pose de caméras IP/HD, enregistreurs NVR/DVR, vision nocturne et visionnage à distance sur smartphone.",
     fullDesc: "Protégez vos locaux professionnels, commerces et domiciles avec des solutions de vidéosurveillance haute performance.",
-    image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=800&q=80",
+    image: "/projects/cctv/camera-hikvision.jpg",
     features: [
       "Caméras HD & IP",
       "Contrôle à distance",
