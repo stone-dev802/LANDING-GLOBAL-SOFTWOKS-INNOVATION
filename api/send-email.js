@@ -107,10 +107,13 @@ export default async function handler(req, res) {
 
         <div style="text-align: center; margin: 28px 0;">
           <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">Vous avez un besoin urgent ? Discutez directement avec un ingénieur :</p>
-          <a href="https://landing-global-softwoks-innovation-eight.vercel.app/api/whatsapp" 
-             style="display: inline-block; background: #25D366; color: white; padding: 12px 24px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 13px;">
+          <a href="whatsapp://send?phone=237691862447&text=Bonjour%20Global%20Softworks%20Innovation%20!%20Je%20vous%20contacte%20depuis%20votre%20site%20web." 
+             style="display: inline-block; background: #25D366; color: white; padding: 14px 28px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 14px;">
             💬 Échanger sur WhatsApp (+237 691 862 447)
           </a>
+          <p style="font-size: 11px; color: #94a3b8; margin-top: 10px;">
+            Sur ordinateur ? <a href="https://wa.me/237691862447?text=Bonjour%20Global%20Softworks%20Innovation%20!" style="color: #25D366; text-decoration: underline;">Ouvrir sur WhatsApp Web</a>
+          </p>
         </div>
 
         <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 28px 0;" />
@@ -119,7 +122,7 @@ export default async function handler(req, res) {
           <strong>Global Softworks Innovation</strong><br/>
           📍 Yaoundé, Cameroun<br/>
           📞 +237 691 862 447 / +237 670 092 318<br/>
-          💬 <a href="https://landing-global-softwoks-innovation-eight.vercel.app/api/whatsapp" style="color: #25D366;">WhatsApp : +237 691 862 447</a><br/>
+          💬 <a href="whatsapp://send?phone=237691862447&text=Bonjour%20Global%20Softworks%20Innovation%20!" style="color: #25D366; font-weight: bold;">WhatsApp : +237 691 862 447</a><br/>
           🌐 <a href="https://landing-global-softwoks-innovation-eight.vercel.app/" style="color: #0B2A6B;">landing-global-softwoks-innovation-eight.vercel.app</a>
         </div>
       </div>
