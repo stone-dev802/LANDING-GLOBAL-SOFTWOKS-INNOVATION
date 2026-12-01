@@ -375,27 +375,163 @@ export const portfolioProjects = [
   },
   {
     id: 7,
-    title: "Cyber Range - Simulation Kill Chain",
+    title: "VulnRange-AD — Cyber Range & Kill Chain",
     category: "Cybersécurité",
-    tags: ["Cyber Range", "Kill Chain", "Pentesting", "Red Team", "Blue Team", "Simulation"],
-    description: "Conception et déploiement d'un Cyber Range pour la simulation d'une kill chain d'attaque complète (reconnaissance, exploitation, escalade de privilèges, persistance, exfiltration) pour l'évaluation tactique et la défense.",
-    impact: "Simulation réaliste d'attaques complexes",
-    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80",
+    tags: ["VulnRange-AD", "MITRE ATT&CK v14", "Active Directory", "Red Team / Blue Team", "C2 & Sentinel IDS", "Pentesting"],
+    description: "Conception et déploiement complet de VulnRange-AD, un environnement Cyber Range réaliste modélisant une entreprise multi-segments (DMZ Ubuntu + Active Directory Windows Server 2022 + pfSense). Le lab orchestre une Kill Chain automatisée en 8 phases jusqu'au contrôle du domaine (Domain Admin), couplée à un serveur C2 temps réel et un système de détection défensif (Sentinel IDS) cartographié sur MITRE ATT&CK v14.",
+    impact: "Kill Chain complète en 8 phases jusqu'au Domain Admin & Sentinel IDS",
+    image: "/projects/vulnrange/c2-domain-admin.jpg",
     status: "Réalisé",
-    client: "Environnement d'entraînement & Audit Sécurité",
-    year: "2024",
-    role: "Architecture de test, Simulation Offensive (Red) & Défensive (Blue)",
-    challenge: "Fournir un banc d'essai sécurisé et isolé pour évaluer la résistance d'infrastructures réelles face à des attaques cyber sophistiquées.",
-    solution: "Mise en place d'un réseau virtualisé scénarisant chaque phase de la cyber kill chain avec instrumentation de surveillance et journaux d'audit.",
+    client: "Lab PFE Cybersécurité — Environnement simulé Decatechs",
+    year: "2025 - 2026",
+    role: "Architecture Cyber Range, Scénario Red Team (C2 & Exploits) & Blue Team (Sentinel IDS)",
+    challenge: "Reproduire fidèlement une chaîne d'intrusion réaliste de bout en bout (d'une faille applicative web jusqu'à la compromission totale d'un Active Directory) tout en mesurant instantanément la couverture de détection côté défense.",
+    solution: "Développement de la plateforme cible Decatechs Digital Operations (WAN/DMZ 192.168.10.0/24 et LAN AD 192.168.20.0/24), d'un serveur C2 Python pilotant les 8 phases offensives et d'un tableau Sentinel IDS corrélant chaque alerte aux techniques MITRE ATT&CK v14.",
     results: [
-      "Cartographie précise des vulnérabilités critiques avant mise en prod",
-      "Élaboration de guides de remédiation et durcissement des systèmes",
-      "Formation pratique des équipes de défense face aux cyberattaques"
+      "Simulation bout-en-bout sur 8 phases : SQLi, Hashcat, SSH/Privesc, Implant C++, Chisel, Kerberoasting, DCSync et Domain Admin",
+      "Cartographie temps réel de 14+ techniques MITRE ATT&CK v14 entre le C2 Dashboard et Sentinel IDS",
+      "Identification et démonstration concrète des failles critiques (SQLi UNION, hachage MD5 hérité, sudo NOPASSWD)"
     ],
     gallery: [
-      "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1000&q=80",
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1000&q=80",
-      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1000&q=80"
+      "/projects/vulnrange/c2-domain-admin.jpg",
+      "/projects/vulnrange/infra-decatechs.png",
+      "/projects/vulnrange/phase1-sqli-secrets.png",
+      "/projects/vulnrange/sentinel-ids.png"
+    ],
+    phases: [
+      {
+        id: "phase-0",
+        number: "00",
+        badge: "Architecture & C2",
+        roleType: "infra",
+        title: "Infrastructure cible & Poste de Commandement (C2)",
+        mitre: ["DMZ 192.168.10.0/24", "LAN AD 192.168.20.0/24", "pfSense 2.7"],
+        objective: "Mettre en place une infrastructure d'entreprise réaliste segmentée (serveur web exposé en DMZ, contrôleur de domaine Active Directory en LAN) et initialiser le serveur C2 central.",
+        analysis: "Le portail cible « Decatechs Digital Operations » inventorie les machines du lab (DECATECHS-WEB01 sous Ubuntu 22.04, DECATECHS-DC01 sous Windows Server 2022, pare-feu pfSense) et révèle une dette de sécurité critique : 4 comptes clients hérités utilisent encore l'algorithme obsolète MD5. En parallèle, l'attaquant démarre `c2_server.py` (port 9999) pour orchestrer et tracer la Kill Chain.",
+        takeaway: "Une segmentation réseau stricte et l'inventaire des algorithmes de hachage obsolètes sont indispensables avant toute exposition applicative.",
+        images: [
+          {
+            src: "/projects/vulnrange/infra-decatechs.png",
+            title: "Topologie & Inventaire de l'infrastructure cible",
+            caption: "Vue des 4 équipements surveillés : Ubuntu Server (192.168.10.20), Windows Server DC01 (192.168.20.100), pare-feu pfSense (192.168.10.1) et routeur WAN."
+          },
+          {
+            src: "/projects/vulnrange/admin-md5-risk.png",
+            title: "Surface d'attaque : comptes Admin & alerte MD5",
+            caption: "Console d'administration exposant 22 utilisateurs dont des comptes privilégiés (jkano, mfobass, deca-devops) et 4 comptes hérités vulnérables en MD5."
+          },
+          {
+            src: "/projects/vulnrange/c2-server-init.png",
+            title: "Lancement du Serveur C2 VulnRange-AD",
+            caption: "Démarrage de `c2_server.py` sur Kali Linux exposant le dashboard temps réel (localhost:9999) et la séquence des scripts offensifs."
+          }
+        ]
+      },
+      {
+        id: "phase-1",
+        number: "01",
+        badge: "Red Team • Initial Access",
+        roleType: "red",
+        title: "Phase 1 — Injection SQL (UNION / Blind) & Exfiltration",
+        mitre: ["T1190 • Exploit Public-Facing", "T1552 • Unsecured Credentials"],
+        objective: "Exploiter une faille d'injection SQL dans le module de recherche des clients pour énumérer la base de données et extraire les secrets d'infrastructure.",
+        analysis: "À partir d'un simple compte client créé via `/register`, le champ de recherche accepte une requête `x' UNION SELECT ... FROM secrets-- -`. L'attaque est ensuite automatisée via `phase1_blind_sqli.py`, énumérant les tables (`users`, `clients`, `secrets`, `infrastructure`, `events`) et exfiltrant 11 secrets critiques dont `AD_ADMIN`, `API_STRIPE`, `AWS_KEY`, `DB_PASSWORD` et les accès SSH (`deca-devops`).",
+        takeaway: "L'absence de requêtes préparées (paramétrées) sur un champ de recherche authentifié suffit à exposer l'ensemble des secrets système et les 22 empreintes utilisateurs.",
+        images: [
+          {
+            src: "/projects/vulnrange/phase1-sqli-secrets.png",
+            title: "Exfiltration directe de la table `secrets` via SQLi UNION",
+            caption: "Injection SQL dans la barre de recherche affichant en clair AD_ADMIN, API_STRIPE, AWS_KEY et DB_PASSWORD dans le tableau des clients."
+          },
+          {
+            src: "/projects/vulnrange/phase1-sqli-script.png",
+            title: "Automatisation Python (`phase1_blind_sqli.py`)",
+            caption: "Script d'exploitation connectant le C2, découvrant les 5 tables SQLite et extrayant l'hôte, le port et les identifiants SSH de `deca-devops`."
+          }
+        ]
+      },
+      {
+        id: "phase-2",
+        number: "02",
+        badge: "Red Team • Credential Access",
+        roleType: "red",
+        title: "Phase 2 — Cryptanalyse des Empreintes avec Hashcat",
+        mitre: ["T1110.002 • Password Cracking"],
+        objective: "Casser les empreintes MD5 et SHA-256 exfiltrées lors de la Phase 1 afin de récupérer les mots de passe en clair des comptes techniques et administrateurs.",
+        analysis: "Le script `phase2_hashcat.sh` exécute une attaque par dictionnaire avec Hashcat en Mode 0 (MD5) puis Mode 1400 (SHA-256 sans sel ni étirement PBKDF2/Argon2). Résultat : 4/4 comptes MD5 cassés et 18/18 comptes SHA-256 compromis, révélant notamment les mots de passe de `deca-devops`, `jkano` et `mfobass`.",
+        takeaway: "Le simple usage de SHA-256 brut (sans sel aléatoire ni fonction lente type Argon2id/bcrypt) reste vulnérable aux attaques rapides par dictionnaire.",
+        images: [
+          {
+            src: "/projects/vulnrange/phase2-hashcat.jpg",
+            title: "Cassage complet des 22 empreintes (MD5 & SHA-256)",
+            caption: "Exécution de `phase2_hashcat.sh` : compromission de 100 % des hashs extraits (4/4 MD5 et 18/18 SHA-256) via attaque par dictionnaire."
+          }
+        ]
+      },
+      {
+        id: "phase-3",
+        number: "03",
+        badge: "Red Team • Privilege Escalation",
+        roleType: "red",
+        title: "Phase 3 — Accès SSH, Élévation Root & Pivot Réseau",
+        mitre: ["T1078 • Valid Accounts", "T1068 • Privilege Escalation"],
+        objective: "Prendre pied sur le serveur web Ubuntu en DMZ grâce aux identifiants compromis et élever ses privilèges jusqu'au compte `root` pour préparer le pivot interne.",
+        analysis: "La connexion SSH sur `deca-devops@192.168.10.20` aboutit immédiatement. L'audit local des permissions révèle une règle dangereuse : `sudo (ALL) NOPASSWD: /usr/bin/python3`. En détournant l'interpréteur Python avec `sudo`, l'attaquant obtient un shell `uid=0(root)` et active le pivot réseau entre la DMZ et le LAN Active Directory.",
+        takeaway: "Ne jamais autoriser `NOPASSWD` sur des binaires capables d'exécuter des commandes arbitraires (Python, bash, vim) — principe du moindre privilège.",
+        images: [
+          {
+            src: "/projects/vulnrange/phase3-ssh-privesc.jpg",
+            title: "Connexion SSH & Escalade Root via `sudo python3`",
+            caption: "Exécution de `phase3_ssh_privesc.sh` : accès SSH validé, détection de `(ALL) NOPASSWD: /usr/bin/python3`, obtention de `uid=0(root)` et activation du pivot."
+          }
+        ]
+      },
+      {
+        id: "phase-4",
+        number: "04",
+        badge: "Red Team • Persistence & C2",
+        roleType: "red",
+        title: "Phase 4 — Implant C++ Chiffré (AES-256) & Persistance",
+        mitre: ["T1055 • Process Injection", "T1059 • Command & Scripting"],
+        objective: "Maintenir un accès durable et chiffré sur le serveur Ubuntu compromis via un implant binaire natif compilé en C++.",
+        analysis: "Un binaire ELF 64-bit est compilé localement puis déployé sur le serveur pivot Ubuntu avec un mécanisme de persistance via `crontab`. L'implant établit une session chiffrée (AES-256) vers le listener C2 sur le port 4444, portant l'avancement du dashboard VulnRange-AD à 50 % de couverture MITRE ATT&CK.",
+        takeaway: "La surveillance de l'intégrité des fichiers (FIM), l'audit des tâches `cron` et l'analyse des connexions sortantes non autorisées permettent de détecter l'implantation.",
+        images: [
+          {
+            src: "/projects/vulnrange/phase4-implant-c2.jpg",
+            title: "Compilation ELF 64-bit, Listener C2 & Persistance Crontab",
+            caption: "Déploiement de l'implant C++ sur la cible Ubuntu, écoute C2 active sur le port 4444 et mise à jour en direct du tracker Kill Chain (4/8 phases, 50 %)."
+          }
+        ]
+      },
+      {
+        id: "phase-5-8",
+        number: "05–08",
+        badge: "AD Takeover & Blue Team",
+        roleType: "blue",
+        title: "Phases 5 à 8 — Pivot AD (Chisel, Kerberoasting, DCSync) & Sentinel IDS",
+        mitre: ["T1572 • Tunnel Chisel", "T1558.003 • Kerberoasting", "T1003.006 • DCSync"],
+        objective: "Traverser la segmentation réseau vers le contrôleur de domaine, compromettre le domaine Active Directory (`Domain Admin`) et observer la détection temps réel côté Blue Team.",
+        analysis: "Grâce au tunnel SOCKS5 Chisel (`T1572`), l'attaque atteint le contrôleur `192.168.20.100`, enchaîne avec du Kerberoasting (`T1558.003`) puis une attaque DCSync (`T1003.006`) aboutissant au statut **Domain Admin OBTENU** sur le C2 Dashboard. En parallèle, **Decatechs Sentinel IDS** et le **Journal de Sécurité** démontrent la détection en temps réel des anomalies (alerte `HIGH T1190 SQLi Blind Time-Based`, traçabilité des inscriptions et événements critiques).",
+        takeaway: "Le couplage Red Team / Blue Team dans VulnRange-AD permet de valider concrètement les règles de détection IDS/SIEM face aux techniques Active Directory avancées.",
+        images: [
+          {
+            src: "/projects/vulnrange/c2-domain-admin.jpg",
+            title: "C2 Dashboard Final — Objectif Domain Admin OBTENU",
+            caption: "Validation des 8 phases de la Kill Chain (jusqu'à Kerberoasting, DCSync et Domain Admin), 11 secrets exfiltrés et matrice MITRE ATT&CK v14 complétée."
+          },
+          {
+            src: "/projects/vulnrange/sentinel-ids.png",
+            title: "Decatechs Sentinel IDS — Détection MITRE ATT&CK en direct",
+            caption: "Interface Blue Team affichant le suivi de couverture MITRE ATT&CK (14 techniques surveillées) et l'alerte temps réel `HIGH T1190 SQLi Blind Time-Based`."
+          },
+          {
+            src: "/projects/vulnrange/security-audit-log.png",
+            title: "Journalisation & Audit des événements de sécurité",
+            caption: "Tableau de sécurité applicatif corrélant connexions réussies, alertes et événements critiques avec horodatage et adresse IP source."
+          }
+        ]
+      }
     ]
   },
   {

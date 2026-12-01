@@ -19,7 +19,11 @@ import {
   Lightbulb,
   Play,
   Video,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Terminal,
+  ShieldAlert,
+  ZoomIn,
+  X
 } from 'lucide-react';
 import { useRouter } from '../router';
 import { portfolioProjects, proofReferences } from '../data/content';
@@ -59,12 +63,36 @@ export default function ProjectDetailPage({ projectId, onOpenQuote }) {
 
   const [activeMediaMode, setActiveMediaMode] = useState('photo');
   const [selectedVideoIdx, setSelectedVideoIdx] = useState(0);
+  const [activePhaseFilter, setActivePhaseFilter] = useState('all');
+  const [zoomedMedia, setZoomedMedia] = useState(null);
 
   useEffect(() => {
     setActiveImage(project.gallery && project.gallery.length > 0 ? project.gallery[0] : project.image);
     setActiveMediaMode('photo');
     setSelectedVideoIdx(0);
+    setActivePhaseFilter('all');
+    setZoomedMedia(null);
   }, [project.id]);
+
+  useEffect(() => {
+    if (!zoomedMedia) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setZoomedMedia(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomedMedia]);
+
+  const getRoleBadgeStyle = (roleType) => {
+    switch (roleType) {
+      case 'red':
+        return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+      case 'blue':
+        return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      default:
+        return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+    }
+  };
 
   const currentVideoUrl = (matchedProof?.videoList && matchedProof.videoList[selectedVideoIdx])
     ? matchedProof.videoList[selectedVideoIdx].url
@@ -128,9 +156,23 @@ export default function ProjectDetailPage({ projectId, onOpenQuote }) {
             {project.title}
           </h1>
 
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-900 text-sm font-bold">
-            <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
-            <span>{project.impact}</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-900 text-sm font-bold">
+              <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+              <span>{project.impact}</span>
+            </div>
+
+            {project.phases && project.phases.length > 0 && (
+              <button
+                type="button"
+                onClick={() => document.getElementById('phases-etude-de-cas')?.scrollIntoView({ behavior: 'smooth' })}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0B2A6B] hover:bg-[#1565C0] text-white text-sm font-bold transition-all cursor-pointer shadow-sm"
+              >
+                <Terminal className="w-4 h-4 text-[#FBBF24]" />
+                <span>Explorer l'étude phase par phase ({project.phases.length})</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
           </div>
         </div>
 
@@ -430,7 +472,201 @@ export default function ProjectDetailPage({ projectId, onOpenQuote }) {
 
         </div>
 
+        {/* Interactive Phase-by-Phase Case Study (e.g., VulnRange-AD) */}
+        {project.phases && project.phases.length > 0 && (
+          <div id="phases-etude-de-cas" className="bg-[#060D1F] rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl text-white">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 pb-6 border-b border-slate-800">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest mb-3 bg-sky-950 border border-sky-500/30 text-sky-300">
+                  <Terminal className="w-3.5 h-3.5 text-[#FBBF24]" />
+                  <span>Étude de cas technique • Phase par Phase</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                  Déroulement détaillé de la <span className="text-[#FBBF24]">Kill Chain</span> & Détection
+                </h2>
+                <p className="text-slate-300 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
+                  Parcourez chaque étape de la simulation, de l'infrastructure cible jusqu'à la compromission Active Directory et l'alerte Blue Team. Cliquez sur n'importe quelle capture pour l'agrandir en plein écran.
+                </p>
+              </div>
+            </div>
+
+            {/* Phase Filter Tabs */}
+            <div className="flex flex-wrap gap-2 mb-8">
+              <button
+                type="button"
+                onClick={() => setActivePhaseFilter('all')}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  activePhaseFilter === 'all'
+                    ? 'bg-[#FBBF24] text-slate-950 shadow-md'
+                    : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white'
+                }`}
+              >
+                Toutes les phases ({project.phases.length})
+              </button>
+              {project.phases.map((phase) => (
+                <button
+                  key={phase.id}
+                  type="button"
+                  onClick={() => setActivePhaseFilter(phase.id)}
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    activePhaseFilter === phase.id
+                      ? 'bg-[#1565C0] text-white shadow-md ring-2 ring-sky-400/30'
+                      : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white'
+                  }`}
+                >
+                  <span className="text-[#FBBF24] font-mono">{phase.number}</span>
+                  <span className="truncate max-w-[180px] sm:max-w-none">{phase.badge}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* Phases List */}
+            <div className="space-y-8">
+              {project.phases
+                .filter((phase) => activePhaseFilter === 'all' || phase.id === activePhaseFilter)
+                .map((phase) => (
+                  <div
+                    key={phase.id}
+                    className="bg-slate-900/75 rounded-2xl p-6 sm:p-8 border border-slate-800 hover:border-slate-700 transition-colors"
+                  >
+                    {/* Phase Header */}
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                      <div className="flex items-start sm:items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-[#FBBF24]/15 border border-[#FBBF24]/30 text-[#FBBF24] flex items-center justify-center font-black text-sm shrink-0 font-mono">
+                          {phase.number}
+                        </div>
+                        <div>
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border mb-1.5 ${getRoleBadgeStyle(phase.roleType)}`}>
+                            {phase.badge}
+                          </span>
+                          <h3 className="text-lg sm:text-xl font-black text-white leading-snug">
+                            {phase.title}
+                          </h3>
+                        </div>
+                      </div>
+
+                      {phase.mitre && phase.mitre.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 md:justify-end">
+                          {phase.mitre.map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-sky-300 font-mono text-[10.5px] font-semibold"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* 3-Column Technical Breakdown */}
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                      <div className="bg-slate-950/70 rounded-xl p-4 border border-slate-800/80">
+                        <div className="text-[11px] font-black uppercase tracking-wider text-[#FBBF24] mb-1.5 flex items-center gap-1.5">
+                          <Target className="w-3.5 h-3.5" />
+                          Objectif de la phase
+                        </div>
+                        <p className="text-xs text-slate-300 leading-relaxed">{phase.objective}</p>
+                      </div>
+
+                      <div className="bg-slate-950/70 rounded-xl p-4 border border-slate-800/80">
+                        <div className="text-[11px] font-black uppercase tracking-wider text-sky-400 mb-1.5 flex items-center gap-1.5">
+                          <Terminal className="w-3.5 h-3.5" />
+                          Analyse technique
+                        </div>
+                        <p className="text-xs text-slate-300 leading-relaxed">{phase.analysis}</p>
+                      </div>
+
+                      <div className="bg-slate-950/70 rounded-xl p-4 border border-slate-800/80">
+                        <div className="text-[11px] font-black uppercase tracking-wider text-emerald-400 mb-1.5 flex items-center gap-1.5">
+                          <ShieldAlert className="w-3.5 h-3.5" />
+                          Point clé sécurité
+                        </div>
+                        <p className="text-xs text-slate-300 leading-relaxed">{phase.takeaway}</p>
+                      </div>
+                    </div>
+
+                    {/* Phase Screenshots */}
+                    {phase.images && phase.images.length > 0 && (
+                      <div className={`grid gap-4 ${
+                        phase.images.length === 1
+                          ? 'grid-cols-1 max-w-3xl'
+                          : phase.images.length === 2
+                          ? 'grid-cols-1 md:grid-cols-2'
+                          : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+                      }`}>
+                        {phase.images.map((img, idx) => (
+                          <div
+                            key={idx}
+                            onClick={() => setZoomedMedia(img)}
+                            className="group bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 hover:border-[#FBBF24] transition-all cursor-pointer flex flex-col"
+                          >
+                            <div className="relative h-52 sm:h-56 bg-black overflow-hidden">
+                              <img
+                                src={img.src}
+                                alt={img.title}
+                                className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                              />
+                              <div className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-900/85 border border-white/20 text-white flex items-center justify-center opacity-80 group-hover:opacity-100 group-hover:bg-[#FBBF24] group-hover:text-slate-950 transition-all shadow-md">
+                                <ZoomIn className="w-4 h-4" />
+                              </div>
+                            </div>
+                            <div className="p-4 border-t border-slate-800/80 flex-grow">
+                              <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#FBBF24] transition-colors mb-1">
+                                {img.title}
+                              </h4>
+                              <p className="text-[11px] text-slate-400 leading-relaxed">
+                                {img.caption}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
+
       </div>
+
+      {/* Fullscreen Lightbox for Phase Screenshots */}
+      {zoomedMedia && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fadeIn"
+          onClick={() => setZoomedMedia(null)}
+        >
+          <div
+            className="relative w-full max-w-5xl bg-slate-950 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800 bg-slate-900/90">
+              <div className="text-sm font-bold text-white truncate">{zoomedMedia.title}</div>
+              <button
+                type="button"
+                onClick={() => setZoomedMedia(null)}
+                className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center border border-white/15 cursor-pointer shrink-0"
+                aria-label="Fermer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 bg-black flex items-center justify-center overflow-hidden p-2 sm:p-4 min-h-0">
+              <img
+                src={zoomedMedia.src}
+                alt={zoomedMedia.title}
+                className="max-w-full max-h-[70vh] object-contain rounded-lg"
+              />
+            </div>
+            {zoomedMedia.caption && (
+              <div className="px-5 py-3.5 border-t border-slate-800 bg-slate-900/80 text-xs text-slate-300 leading-relaxed">
+                {zoomedMedia.caption}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
     </div>
   );
