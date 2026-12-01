@@ -188,48 +188,56 @@ export default function ProofReferencesSection({ onOpenQuote, title, subtitle, s
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
           <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative text-white max-h-[92vh] flex flex-col">
             
-            {/* Close button */}
-            <button
-              onClick={() => setSelectedProof(null)}
-              className="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-slate-950/80 hover:bg-slate-800 text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer shadow-md"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {/* Mode Switcher Tabs if both video and gallery exist */}
-            {selectedProof.videoUrl && selectedProof.gallery && selectedProof.gallery.length > 0 && (
-              <div className="absolute top-4 left-6 z-20 flex p-1 bg-slate-900/90 backdrop-blur-md rounded-xl border border-white/20 shadow-md">
-                <button
-                  type="button"
-                  onClick={() => setActiveModalMedia('video')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    activeModalMedia === 'video'
-                      ? 'bg-amber-400 text-slate-950 font-black shadow-sm'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  <Play className="w-3.5 h-3.5" />
-                  <span>Vidéo en action</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveModalMedia('photo')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    activeModalMedia === 'photo'
-                      ? 'bg-white text-slate-950 font-black shadow-sm'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  <ImageIcon className="w-3.5 h-3.5 text-sky-600" />
-                  <span>Photos ({selectedProof.gallery.length})</span>
-                </button>
+            {/* Modal Top Header Bar (prevents overlap between tabs, video list, and close button) */}
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-slate-950 border-b border-slate-800 shrink-0">
+              <div className="flex items-center gap-2">
+                {selectedProof.videoUrl && selectedProof.gallery && selectedProof.gallery.length > 0 ? (
+                  <div className="flex p-1 bg-slate-900 rounded-xl border border-white/15">
+                    <button
+                      type="button"
+                      onClick={() => setActiveModalMedia('video')}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        activeModalMedia === 'video'
+                          ? 'bg-amber-400 text-slate-950 font-black shadow-sm'
+                          : 'text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      <Play className="w-3.5 h-3.5" />
+                      <span>Vidéo en action</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveModalMedia('photo')}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        activeModalMedia === 'photo'
+                          ? 'bg-white text-slate-950 font-black shadow-sm'
+                          : 'text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      <ImageIcon className="w-3.5 h-3.5 text-sky-600" />
+                      <span>Photos ({selectedProof.gallery.length})</span>
+                    </button>
+                  </div>
+                ) : (
+                  <span className="text-xs font-bold text-sky-300 uppercase tracking-wider">
+                    {selectedProof.category}
+                  </span>
+                )}
               </div>
-            )}
+
+              <button
+                onClick={() => setSelectedProof(null)}
+                className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center border border-white/15 transition-colors cursor-pointer shrink-0"
+                aria-label="Fermer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
             <div className="overflow-y-auto">
               {/* Sélecteur de vidéos si plusieurs démos sont associées */}
               {activeModalMedia === 'video' && selectedProof.videoList && selectedProof.videoList.length > 1 && (
-                <div className="flex flex-wrap items-center gap-2 px-6 pt-4 pb-2 bg-slate-950/90 border-b border-slate-800">
+                <div className="flex flex-wrap items-center gap-2 px-6 py-3 bg-slate-950/90 border-b border-slate-800">
                   <span className="text-[11px] font-bold text-sky-300">Vidéos :</span>
                   {selectedProof.videoList.map((vid, idx) => (
                     <button
@@ -267,9 +275,9 @@ export default function ProofReferencesSection({ onOpenQuote, title, subtitle, s
                     <img
                       src={activeModalImg || selectedProof.thumbnail}
                       alt={selectedProof.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain bg-black"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-black/30 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
 
                     {!selectedProof.videoUrl && (
                       <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">

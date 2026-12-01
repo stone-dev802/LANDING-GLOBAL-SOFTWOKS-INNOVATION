@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ArrowLeft, 
   ArrowRight, 
@@ -60,6 +60,12 @@ export default function ProjectDetailPage({ projectId, onOpenQuote }) {
   const [activeMediaMode, setActiveMediaMode] = useState('photo');
   const [selectedVideoIdx, setSelectedVideoIdx] = useState(0);
 
+  useEffect(() => {
+    setActiveImage(project.gallery && project.gallery.length > 0 ? project.gallery[0] : project.image);
+    setActiveMediaMode('photo');
+    setSelectedVideoIdx(0);
+  }, [project.id]);
+
   const currentVideoUrl = (matchedProof?.videoList && matchedProof.videoList[selectedVideoIdx])
     ? matchedProof.videoList[selectedVideoIdx].url
     : matchedProof?.videoUrl;
@@ -69,7 +75,7 @@ export default function ProjectDetailPage({ projectId, onOpenQuote }) {
     : (matchedProof?.thumbnail || activeImage);
 
   return (
-    <div className="pt-24 min-h-screen bg-slate-50/60 pb-20">
+    <div className="pt-28 min-h-screen bg-slate-50/60 pb-20">
       
       {/* Top Breadcrumb & Return button */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
@@ -260,13 +266,12 @@ export default function ProjectDetailPage({ projectId, onOpenQuote }) {
             /* Mode Captures d'écrans & Photos */
             <div>
               {/* Active Large Display */}
-              <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 h-[320px] sm:h-[450px] lg:h-[520px] shadow-inner mb-4">
+              <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 h-[320px] sm:h-[450px] lg:h-[520px] shadow-inner mb-4 flex items-center justify-center">
                 <img
                   src={activeImage}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-all duration-300"
+                  className="w-full h-full object-contain transition-all duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
               </div>
 
               {/* Thumbnails Strip */}

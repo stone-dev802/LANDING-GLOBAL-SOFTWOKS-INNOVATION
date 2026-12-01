@@ -250,25 +250,25 @@ export const portfolioProjects = [
     id: 2,
     title: "TurnerMarket",
     category: "Mobile",
-    tags: ["React Native", "Google Play Store", "Marketplace", "E-learning", "Mobile Money"],
-    description: "Application mobile de marketplace permettant aux utilisateurs de créer, publier et vendre leurs formations en ligne en toute simplicité. Système de paiement intégré, lecture multimédia fluide et gestion des apprenants. Disponible sur Google Play Store.",
+    tags: ["React Native", "Google Play Store", "Marketplace", "E-learning", "E-books", "Boutiques Virtuelles", "Mobile Money"],
+    description: "Application mobile tout-en-un de marketplace et d'apprentissage permettant aux créateurs et formateurs de publier et vendre leurs formations vidéo, e-books et produits via des boutiques virtuelles intégrées. Interface fluide avec assistant IA intégré (TM IA), lecture multimédia optimisée et paiements Mobile Money sécurisés. Disponible sur Google Play Store.",
     impact: "Disponible sur Google Play Store & monétisation active",
-    image: "https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=800&q=80",
+    image: "/projects/turnermarket/turnermarket-banner.jpg",
     status: "Sur Play Store",
     client: "Turner EdTech",
     year: "2023 - 2024",
     role: "Développement Mobile Fullstack & Intégration Paiements",
-    challenge: "Offrir une expérience d'apprentissage fluide sur mobile sous faible bande passante tout en garantissant des transactions Mobile Money rapides et sécurisées.",
-    solution: "Architecture React Native optimisée avec mise en cache des vidéos/ressources, passerelle de paiement Mobile Money résiliente et tableau de bord formateur intuitif.",
+    challenge: "Offrir une expérience d'apprentissage fluide et multi-formats (formations vidéo, e-books, boutiques virtuelles) sur mobile sous faible bande passante tout en garantissant des transactions Mobile Money rapides et sécurisées.",
+    solution: "Architecture React Native optimisée avec catalogue structuré par créateurs, mise en cache des vidéos/ressources, boutiques virtuelles, assistant TM IA et passerelle de paiement Mobile Money résiliente.",
     results: [
       "Publication officielle sur le Google Play Store",
-      "Gestion complète du catalogue de cours et streaming vidéo optimisé",
+      "Catalogue complet : formations vidéo, e-books et boutiques virtuelles",
       "Paiements instantanés par Mobile Money & cartes bancaires"
     ],
+    proofId: "ref-4",
     gallery: [
-      "https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=1000&q=80",
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&q=80",
-      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1000&q=80"
+      "/projects/turnermarket/turnermarket-banner.jpg",
+      "/projects/turnermarket/turnermarket-app-showcase.jpg"
     ]
   },
   {
@@ -846,15 +846,34 @@ export const proofReferences = [
     category: "Démo Logiciel",
     type: "video",
     badge: "Sur Play Store",
-    duration: "2:10",
-    videoUrl: "",
-    thumbnail: "https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=1200&q=80",
-    description: "Parcours utilisateur complet sur l'application Android : recherche de cours, streaming vidéo avec mise en cache locale et paiement par Mobile Money.",
-    highlights: [
-      "Expérience utilisateur fluide à faible débit",
-      "Paiement Mobile Money instantané et sécurisé",
-      "Note utilisateur 4.8/5 sur Google Play Store"
+    duration: "0:40",
+    videoUrl: "/projects/turnermarket/turnermarket-demo-1.mp4",
+    videoList: [
+      {
+        title: "Démo Mobile TurnerMarket — 1",
+        duration: "0:40",
+        url: "/projects/turnermarket/turnermarket-demo-1.mp4",
+        thumbnail: "/projects/turnermarket/turnermarket-banner.jpg"
+      },
+      {
+        title: "Démo Mobile TurnerMarket — 2",
+        duration: "1:09",
+        url: "/projects/turnermarket/turnermarket-demo-2.mp4",
+        thumbnail: "/projects/turnermarket/turnermarket-app-showcase.jpg"
+      }
     ],
+    thumbnail: "/projects/turnermarket/turnermarket-banner.jpg",
+    description: "Présentation réelle de l'application Android TurnerMarket : exploration du catalogue (formations vidéo, e-books, boutiques virtuelles), profils créateurs et paiement par Mobile Money.",
+    highlights: [
+      "Formations vidéo, e-books & boutiques virtuelles sur une seule app",
+      "Expérience utilisateur fluide et paiement Mobile Money sécurisé",
+      "Application publiée et disponible sur Google Play Store"
+    ],
+    gallery: [
+      "/projects/turnermarket/turnermarket-banner.jpg",
+      "/projects/turnermarket/turnermarket-app-showcase.jpg"
+    ],
+    projectId: 2,
     date: "2024",
     location: "Mobile Android"
   },
