@@ -13,7 +13,9 @@ import {
   Cpu, 
   BarChart3, 
   Wrench, 
-  GraduationCap 
+  GraduationCap,
+  Palette,
+  Printer
 } from 'lucide-react';
 import { servicesData } from '../data/content';
 
@@ -29,6 +31,8 @@ const iconMap = {
   BarChart3: BarChart3,
   Wrench: Wrench,
   GraduationCap: GraduationCap,
+  Palette: Palette,
+  Printer: Printer,
 };
 
 export default function ServicesPage({ onOpenQuote }) {

@@ -25,7 +25,9 @@ import {
   ClipboardCheck,
   Settings,
   Bot,
-  Sparkles
+  Sparkles,
+  Palette,
+  Printer
 } from 'lucide-react';
 import { Link, useRouter } from '../router';
 import { companyInfo, heroPillars, servicesData, processSteps, portfolioProjects, aiBotKnowledge } from '../data/content';
@@ -39,6 +41,8 @@ const svcIconMap = {
   ShieldCheck: ShieldCheck,
   Cloud: Cloud,
   Rocket: Rocket,
+  Palette: Palette,
+  Printer: Printer,
 };
 
 /* ── small helpers ──────────────────────────────────── */

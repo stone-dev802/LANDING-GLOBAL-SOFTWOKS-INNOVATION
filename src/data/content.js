@@ -47,15 +47,15 @@ export const servicesData = [
   },
   {
     id: "reseaux",
-    icon: "Cloud",
-    title: "Infrastructure",
-    shortDesc: "Câblage informatique structuré, baies de brassage, fibre optique et configuration d'équipements réseaux.",
-    fullDesc: "Une infrastructure réseau performante et sécurisée est la colonne vertébrale de votre productivité. Nous spécialisons dans l'installation complète de réseaux, l'administration serveur et cloud, la mise en place de solutions de sauvegarde, la configuration des équipements.",
+    icon: "Network",
+    title: "Infrastructure & Réseaux",
+    shortDesc: "Câblage informatique structuré, configuration de routeurs MikroTik (équilibrage de charge Multi-WAN) et équipements réseaux.",
+    fullDesc: "Une infrastructure réseau performante et sécurisée est la colonne vertébrale de votre productivité. Nous sommes spécialisés dans l'installation complète de réseaux, la configuration avancée de routeurs MikroTik pour l'équilibrage de charge (Load Balancing & Failover Multi-WAN), l'administration serveur et cloud, ainsi que la sécurisation de vos liaisons.",
     image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
     features: [
-      "Réseaux locaux (LAN/WAN)",
-      "Administration système (Linux/Windows)",
-      "Sécurité & supervision réseau",
+      "Configuration routeurs MikroTik (équilibrage de charge Multi-WAN, Failover & QoS)",
+      "Réseaux locaux (LAN/WAN), VLAN & Hotspot d'entreprise",
+      "Administration système (Linux/Windows) & sécurité réseau",
       "Câblage cat 6/6A/7 & baies de brassage",
       "Interconnexion VPN & Cloud sécurisé",
     ],
@@ -158,6 +158,22 @@ export const servicesData = [
     badge: "Productivité",
   },
   {
+    id: "design",
+    icon: "Palette",
+    title: "Design Graphique & UI/UX",
+    shortDesc: "Identité visuelle, logos, supports publicitaires et maquettes d'interfaces web & mobile sur mesure.",
+    fullDesc: "Donnez une identité forte et professionnelle à votre entreprise. Nous concevons vos logos, chartes graphiques, supports de communication imprimés ou digitaux et maquettes d'applications modernes centrées sur l'utilisateur.",
+    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80",
+    features: [
+      "Création de logos, chartes graphiques & identité visuelle",
+      "Maquettes UI/UX d'applications web et mobiles (Figma)",
+      "Affiches publicitaires, flyers, cartes de visite & brochures",
+      "Visuels professionnels pour réseaux sociaux & présentations",
+      "Retouche photo & habillage graphique sur mesure",
+    ],
+    badge: "Créativité",
+  },
+  {
     id: "maintenance-it",
     icon: "Wrench",
     title: "Maintenance & Support IT",
@@ -172,6 +188,22 @@ export const servicesData = [
       "Gestion de parc informatique (inventaire, mises à jour, licences)",
     ],
     badge: "Support Actif",
+  },
+  {
+    id: "bureautique",
+    icon: "Printer",
+    title: "Bureautique, Saisie & Impression",
+    shortDesc: "Saisie de documents, mise en forme professionnelle, impression couleur/N&B, photocopie et numérisation.",
+    fullDesc: "Un accompagnement bureautique rapide, propre et fiable au quotidien pour les entreprises, étudiants et particuliers : saisie de textes, mise en page de rapports et mémoires, impressions haute qualité, photocopies et numérisation de documents.",
+    image: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=800&q=80",
+    features: [
+      "Saisie rapide et mise en forme de documents (Word, Excel, PowerPoint)",
+      "Impression haute qualité (noir & blanc et couleur), photocopie & scan",
+      "Mise en page de rapports, mémoires, CV et dossiers administratifs",
+      "Traitement de tableaux de données & facturation bureautique",
+      "Numérisation, conversion PDF & archivage documentaire",
+    ],
+    badge: "Service Direct",
   },
   {
     id: "formation",
@@ -885,8 +917,16 @@ export const aiBotKnowledge = [
     response: "Nous installons des systèmes complets de vidéosurveillance (caméras IP/HD, vision nocturne, enregistreurs NVR/DVR) avec visionnage en direct sur votre smartphone (iOS/Android) et contrôle d'accès sécurisé.",
   },
   {
-    keywords: ["câblage", "cablage", "installation réseau", "installation reseau", "baie de brassage", "fibre", "wifi"],
-    response: "Nous réalisons l'installation complète de votre réseau d'entreprise : câblage structuré cat 6/6A/7, baies de brassage, fibre optique, routeurs & switchs Cisco / MikroTik, et Wi-Fi professionnel haute couverture.",
+    keywords: ["câblage", "cablage", "installation réseau", "installation reseau", "baie de brassage", "fibre", "wifi", "mikrotik", "équilibrage", "load balancing"],
+    response: "Nous réalisons l'installation complète de votre réseau d'entreprise : câblage structuré cat 6/6A/7, baies de brassage, fibre optique, routeurs MikroTik avec équilibrage de charge Multi-WAN (Load Balancing & Failover), switchs Cisco, et Wi-Fi professionnel haute couverture.",
+  },
+  {
+    keywords: ["design", "logo", "affiche", "flyer", "maquette", "ui", "ux", "graphique"],
+    response: "Notre équipe assure également vos projets de design graphique et UI/UX : création de logos, chartes graphiques, flyers/affiches publicitaires et maquettes Figma web & mobile.",
+  },
+  {
+    keywords: ["bureautique", "saisie", "impression", "imprimer", "photocopie", "scan", "cv"],
+    response: "Nous proposons des services bureautiques rapides et soignés : saisie et mise en forme de documents (rapports, mémoires, CV), impression noir & blanc ou couleur, photocopie et numérisation.",
   },
 ];
 

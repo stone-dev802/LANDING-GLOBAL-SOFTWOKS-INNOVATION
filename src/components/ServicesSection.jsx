@@ -11,7 +11,9 @@ import {
   ArrowRight,
   Sparkles,
   Camera,
-  Wrench
+  Wrench,
+  Palette,
+  Printer
 } from 'lucide-react';
 import { servicesData } from '../data/content';
 
@@ -29,6 +31,8 @@ const iconMap = {
   GraduationCap: GraduationCap,
   Camera: Camera,
   Wrench: Wrench,
+  Palette: Palette,
+  Printer: Printer,
 };
 
 export default function ServicesSection({ onSelectService, onOpenQuote }) {
