@@ -11,13 +11,14 @@ import {
   Bot,
   Smartphone,
   Globe,
-  Eye
+  Eye,
+  Palette
 } from 'lucide-react';
 import { useRouter } from '../router';
 import { portfolioProjects } from '../data/content';
 import ProofReferencesSection from '../components/ProofReferencesSection';
 
-const categories = ['Tous', 'Web', 'Mobile', 'Réseau & Infra', 'Cybersécurité', 'IA & Agents'];
+const categories = ['Tous', 'Web', 'Mobile', 'Réseau & Infra', 'Cybersécurité', 'IA & Agents', 'Design'];
 
 const SectionPill = ({ children }) => (
   <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest mb-5 bg-blue-100 text-blue-900 shadow-xs">
@@ -56,6 +57,7 @@ export default function PortfolioPage({ onOpenQuote }) {
       case 'Réseau & Infra': return <Server className="w-3.5 h-3.5" />;
       case 'Cybersécurité': return <ShieldCheck className="w-3.5 h-3.5" />;
       case 'IA & Agents': return <Bot className="w-3.5 h-3.5" />;
+      case 'Design': return <Palette className="w-3.5 h-3.5" />;
       default: return <Sparkles className="w-3.5 h-3.5" />;
     }
   };

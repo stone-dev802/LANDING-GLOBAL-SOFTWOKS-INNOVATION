@@ -23,7 +23,8 @@ import {
   Terminal,
   ShieldAlert,
   ZoomIn,
-  X
+  X,
+  Palette
 } from 'lucide-react';
 import { useRouter } from '../router';
 import { portfolioProjects, proofReferences } from '../data/content';
@@ -45,6 +46,7 @@ export default function ProjectDetailPage({ projectId, onOpenQuote }) {
       case 'Cybersécurité':return <ShieldCheck className="w-4 h-4" />;
       case 'Réseau & Infra':return <Server className="w-4 h-4" />;
       case 'IA & Agents':  return <Cpu className="w-4 h-4" />;
+      case 'Design':       return <Palette className="w-4 h-4" />;
       default:             return <Briefcase className="w-4 h-4" />;
     }
   };

@@ -666,6 +666,55 @@ export const portfolioProjects = [
       "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1000&q=80"
     ]
   },
+  {
+    id: 12,
+    title: "Équilibrage de Charge Multi-WAN — MikroTik",
+    category: "Réseau & Infra",
+    tags: ["MikroTik", "Load Balancing", "Multi-WAN / PCC", "Failover", "QoS & Hotspot"],
+    description: "Configuration avancée de routeurs MikroTik (RouterOS) pour l'agrégation et l'équilibrage de charge (Load Balancing PCC) sur plusieurs liaisons Internet (Fibre optique, Starlink, 4G). Basculement automatique sans coupure (Failover), priorisation des flux critiques (QoS) et portail captif sécurisé.",
+    impact: "Continuité Internet 99.9% & bande passante optimisée",
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
+    status: "Déployé en production",
+    client: "Entreprises, Hôtels & Espaces Coworking",
+    year: "2024 - 2025",
+    role: "Ingénierie Réseau MikroTik, Load Balancing & Sécurité Périmétrique",
+    challenge: "Éviter les coupures d'activité liées aux instabilités d'un seul fournisseur d'accès Internet tout en exploitant simultanément la bande passante de plusieurs liens FAI.",
+    solution: "Mise en place de règles Mangle & PCC (Per Connection Classifier) sous MikroTik RouterOS avec détection Netwatch, bascule Failover instantanée, QoS par service et VPN chiffré.",
+    results: [
+      "Répartition intelligente du trafic sur 2 à 4 liaisons FAI simultanées",
+      "Basculement automatique (Failover) en moins de 3 secondes en cas de panne d'un lien",
+      "Gestion fine des débits (Queues/QoS) pour VoIP, visioconférence et applications métier"
+    ],
+    gallery: [
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1000&q=80",
+      "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1000&q=80",
+      "/projects/network/thumb-video2.jpg"
+    ]
+  },
+  {
+    id: 13,
+    title: "Identité Visuelle, Supports Print & UI/UX Design",
+    category: "Design",
+    tags: ["Design Graphique", "UI/UX Figma", "Logo & Charte", "Affiches & Flyers", "Branding"],
+    description: "Conception d'identités visuelles complètes et de systèmes de design pour entreprises et startups : création de logos, chartes graphiques, supports publicitaires (affiches, flyers, brochures, cartes de visite) ainsi que maquettes interactives UI/UX pour applications web et mobiles.",
+    impact: "Image de marque professionnelle & interfaces ergonomiques",
+    image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80",
+    status: "Réalisations actives",
+    client: "Startups, PME & Marques Commerciales",
+    year: "2023 - 2026",
+    role: "Direction Artistique, Design Graphique & Prototypage UI/UX",
+    challenge: "Fournir aux entreprises locales et internationales des visuels percutants et des interfaces digitales modernes, cohérentes et prêtes pour le développement ou l'impression.",
+    solution: "Processus créatif complet sous Figma, Adobe Illustrator et Photoshop : ateliers de positionnement, déclinaisons logo/couleurs, supports print haute définition et design systems interactifs.",
+    results: [
+      "Chartes graphiques complètes et logos vectoriels prêts pour tout support",
+      "Maquettes UI/UX interactives accélérant le développement web et mobile",
+      "Campagnes visuelles print & réseaux sociaux augmentant la visibilité client"
+    ],
+    gallery: [
+      "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1000&q=80",
+      "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1000&q=80"
+    ]
+  },
 ];
 
 /* ─── TEAM ─────────────────────────────────────────────────────────── */

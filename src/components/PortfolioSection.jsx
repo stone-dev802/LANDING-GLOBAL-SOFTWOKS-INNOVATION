@@ -9,7 +9,8 @@ import {
   Bot, 
   CheckCircle2,
   Sparkles,
-  X
+  X,
+  Palette
 } from 'lucide-react';
 import { portfolioProjects } from '../data/content';
 
@@ -23,7 +24,8 @@ export default function PortfolioSection({ onOpenQuote }) {
     'Mobile',
     'Réseau & Infra',
     'Cybersécurité',
-    'IA & Agents'
+    'IA & Agents',
+    'Design'
   ];
 
   const filteredProjects = activeFilter === 'Tous'
@@ -37,6 +39,7 @@ export default function PortfolioSection({ onOpenQuote }) {
       case 'Réseau & Infra': return <Server className="w-3.5 h-3.5" />;
       case 'Cybersécurité': return <ShieldCheck className="w-3.5 h-3.5" />;
       case 'IA & Agents': return <Bot className="w-3.5 h-3.5" />;
+      case 'Design': return <Palette className="w-3.5 h-3.5" />;
       default: return <Sparkles className="w-3.5 h-3.5" />;
     }
   };
