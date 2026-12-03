@@ -908,6 +908,33 @@ export const blogPosts = [
     author: "Sophie Awono",
     readTime: "5 min",
     image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&q=80",
+    content: [
+      {
+        heading: "Un nouveau standard pour la relation client",
+        paragraphs: [
+          "Pendant longtemps, offrir une assistance client disponible 24h/24 et 7j/7 était réservé aux grandes multinationales disposant de centres d'appels dédiés. Aujourd'hui, l'intelligence artificielle générative et les agents autonomes changent radicalement la donne pour les PME camerounaises et africaines.",
+          "Couplés à des canaux déjà adoptés par le grand public — comme WhatsApp Business ou le chat web — ces assistants répondent instantanément aux questions fréquentes, orientent les prospects et qualifient les demandes de devis même en dehors des heures de bureau.",
+        ],
+      },
+      {
+        heading: "Des cas d'usage concrets et rentables",
+        paragraphs: [
+          "Dans le e-commerce, la santé ou les services IT, un agent IA bien configuré permet de suivre une commande, prendre un rendez-vous ou fournir une estimation tarifaire en quelques secondes. Les équipes humaines ne sont sollicitées que pour les cas complexes à forte valeur ajoutée.",
+          "Résultat : le temps de réponse moyen passe de plusieurs heures à moins de 10 secondes, tout en réduisant la charge opérationnelle de 40 à 60 %.",
+        ],
+      },
+      {
+        heading: "Comment démarrer sans tout bouleverser",
+        paragraphs: [
+          "L'erreur classique est de vouloir tout automatiser d'un coup. Chez Global Softworks Innovation, nous recommandons une approche progressive : identifier les 15 questions les plus fréquentes de vos clients, connecter un assistant fiable sur votre site et votre WhatsApp, puis mesurer les conversions dès le premier mois.",
+        ],
+      },
+    ],
+    keyTakeaways: [
+      "Disponibilité immédiate 24/7 sur Web et WhatsApp",
+      "Qualification automatique des prospects avant transfert humain",
+      "Déploiement rapide et adapté aux réalités des PME locales",
+    ],
   },
   {
     id: 2,
@@ -918,6 +945,43 @@ export const blogPosts = [
     author: "Rodrigue Fotso",
     readTime: "7 min",
     image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=700&q=80",
+    content: [
+      {
+        heading: "1. Les ransomwares ciblés et la double extorsion",
+        paragraphs: [
+          "Les cybercriminels ne se contentent plus de chiffrer vos fichiers : ils exfiltrent d'abord les données sensibles (contrats, comptabilité, dossiers clients) et menacent de les publier si la rançon n'est pas payée.",
+        ],
+      },
+      {
+        heading: "2. L'ingénierie sociale assistée par IA (Phishing & Deepfakes)",
+        paragraphs: [
+          "Les e-mails frauduleux sont désormais rédigés sans fautes et imitent parfaitement le style d'un dirigeant ou d'un fournisseur. Certains attaquants utilisent même le clonage vocal pour demander des virements urgents.",
+        ],
+      },
+      {
+        heading: "3. Les failles sur les accès distants et VPN mal configurés",
+        paragraphs: [
+          "Avec le travail hybride, un seul compte sans authentification multifacteur (MFA) ou un routeur non mis à jour suffit pour ouvrir l'ensemble du réseau interne de l'entreprise.",
+        ],
+      },
+      {
+        heading: "4. Les attaques sur les prestataires et la chaîne logicielle",
+        paragraphs: [
+          "Compromettre une petite entreprise partenaire ou une dépendance logicielle est devenu une porte d'entrée privilégiée pour atteindre des organisations plus importantes.",
+        ],
+      },
+      {
+        heading: "5. Les bonnes pratiques immédiates pour votre organisation",
+        paragraphs: [
+          "Activez le MFA partout, appliquez la règle de sauvegarde 3-2-1 (dont une copie hors ligne), segmentez votre réseau local (VLANs) et réalisez un audit de sécurité annuel accompagné d'une sensibilisation de vos équipes.",
+        ],
+      },
+    ],
+    keyTakeaways: [
+      "Activer la double authentification (MFA) sur tous les comptes critiques",
+      "Maintenir des sauvegardes isolées et testées régulièrement",
+      "Auditer et segmenter l'infrastructure réseau et les accès Wi-Fi/VPN",
+    ],
   },
   {
     id: 3,
@@ -928,6 +992,37 @@ export const blogPosts = [
     author: "Fatime Bello",
     readTime: "6 min",
     image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=700&q=80",
+    content: [
+      {
+        heading: "Pourquoi choisir le cross-platform en 2026 ?",
+        paragraphs: [
+          "Développer une application séparée pour Android (Kotlin) et iOS (Swift) double presque les coûts et les délais de maintenance. React Native et Flutter permettent de partager jusqu'à 90 % du code tout en offrant une expérience fluide sur les deux plateformes.",
+        ],
+      },
+      {
+        heading: "React Native : l'atout de l'écosystème JavaScript / TypeScript",
+        paragraphs: [
+          "Si votre équipe maîtrise déjà React sur le web, React Native est un choix naturel. Son architecture moderne (Fabric / New Architecture) offre d'excellentes performances natives et un partage de logique métier très efficace entre site web et application mobile.",
+        ],
+      },
+      {
+        heading: "Flutter : la maîtrise pixel-perfect et les animations fluides",
+        paragraphs: [
+          "Propulsé par Google avec le langage Dart, Flutter embarque son propre moteur de rendu. L'interface est strictement identique sur tous les smartphones Android et iOS, même les modèles d'entrée de gamme très répandus en Afrique.",
+        ],
+      },
+      {
+        heading: "Notre verdict chez Global Softworks Innovation",
+        paragraphs: [
+          "Nous utilisons les deux selon le besoin : React Native lorsque le projet est fortement lié à un écosystème web React/Node.js existant, et Flutter pour des applications grand public exigeant une identité visuelle très travaillée et une fluidité constante sur tout le parc Android.",
+        ],
+      },
+    ],
+    keyTakeaways: [
+      "Une seule base de code pour iOS et Android = budget optimisé",
+      "React Native excelle si vous avez déjà une stack React / TypeScript",
+      "Flutter brille pour la cohérence visuelle et la fluidité sur Android",
+    ],
   },
 ];
 

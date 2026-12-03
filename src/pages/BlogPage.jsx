@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Clock, User, ArrowRight, Tag, CheckCircle, Loader2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Clock, User, ArrowRight, CheckCircle, Loader2, X, Calendar, MessageCircle, Sparkles } from 'lucide-react';
 import { blogPosts } from '../data/content';
 
 const SectionPill = ({ children }) => (
@@ -13,6 +13,23 @@ export default function BlogPage() {
   const [subEmail, setSubEmail] = useState('');
   const [subStatus, setSubStatus] = useState('idle'); // idle | loading | success | error
   const [subError, setSubError] = useState('');
+  const [selectedPost, setSelectedPost] = useState(null);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedPost(null);
+    };
+    if (selectedPost) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', onKeyDown);
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedPost]);
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
@@ -88,7 +105,10 @@ export default function BlogPage() {
                   <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/>{blogPosts[0].readTime} de lecture</span>
                   <span>{blogPosts[0].date}</span>
                 </div>
-                <button className="self-start inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B2A6B] hover:bg-[#1565C0] text-white font-bold text-sm transition-all cursor-pointer">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPost(blogPosts[0])}
+                  className="self-start inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B2A6B] hover:bg-[#1565C0] text-white font-bold text-sm transition-all cursor-pointer">
                   Lire l'article <ArrowRight className="w-4 h-4"/>
                 </button>
               </div>
@@ -99,7 +119,8 @@ export default function BlogPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             {blogPosts.slice(1).map((post) => (
               <div key={post.id}
-                className="group bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-[#1565C0] hover:shadow-xl shadow-sm transition-all duration-300 hover:-translate-y-1">
+                onClick={() => setSelectedPost(post)}
+                className="group bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-[#1565C0] hover:shadow-xl shadow-sm transition-all duration-300 hover:-translate-y-1 cursor-pointer">
                 <div className="relative h-52 overflow-hidden">
                   <img src={post.image} alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -116,7 +137,10 @@ export default function BlogPage() {
                       <span className="flex items-center gap-1"><User className="w-3.5 h-3.5"/>{post.author}</span>
                       <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5"/>{post.readTime}</span>
                     </div>
-                    <button className="flex items-center gap-1 font-bold text-[#1565C0] hover:text-[#0B2A6B] transition-colors cursor-pointer">
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); setSelectedPost(post); }}
+                      className="flex items-center gap-1 font-bold text-[#1565C0] hover:text-[#0B2A6B] transition-colors cursor-pointer">
                       Lire <ArrowRight className="w-3.5 h-3.5"/>
                     </button>
                   </div>
@@ -162,6 +186,119 @@ export default function BlogPage() {
           </div>
         </div>
       </section>
+
+      {/* Article Reader Modal */}
+      {selectedPost && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm"
+          onClick={() => setSelectedPost(null)}
+        >
+          <div
+            className="relative w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-slate-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Cover image */}
+            <div className="relative h-52 sm:h-64 shrink-0 overflow-hidden bg-[#0B2A6B]">
+              <img
+                src={selectedPost.image}
+                alt={selectedPost.title}
+                className="w-full h-full object-cover opacity-85"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B2A6B] via-[#0B2A6B]/40 to-transparent" />
+              <button
+                type="button"
+                onClick={() => setSelectedPost(null)}
+                aria-label="Fermer l'article"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-950/60 hover:bg-slate-950 text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <div className="absolute bottom-4 left-6 right-6 text-white">
+                <span className="inline-block bg-[#FBBF24] text-slate-950 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                  {selectedPost.category}
+                </span>
+                <h2 className="text-xl sm:text-2xl font-black leading-snug">
+                  {selectedPost.title}
+                </h2>
+              </div>
+            </div>
+
+            {/* Scrollable body */}
+            <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 pb-4 border-b border-slate-100">
+                <span className="flex items-center gap-1.5 font-semibold text-slate-700">
+                  <User className="w-3.5 h-3.5 text-[#1565C0]" />
+                  {selectedPost.author}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-[#1565C0]" />
+                  {selectedPost.date}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#1565C0]" />
+                  {selectedPost.readTime} de lecture
+                </span>
+              </div>
+
+              <p className="text-base font-semibold text-[#0B2A6B] leading-relaxed bg-blue-50/70 border-l-4 border-[#1565C0] px-4 py-3 rounded-r-xl">
+                {selectedPost.excerpt}
+              </p>
+
+              <div className="space-y-6">
+                {selectedPost.content?.map((section, idx) => (
+                  <div key={idx} className="space-y-2.5">
+                    <h3 className="text-lg font-black text-[#0B2A6B]">
+                      {section.heading}
+                    </h3>
+                    {section.paragraphs.map((p, pIdx) => (
+                      <p key={pIdx} className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+
+              {selectedPost.keyTakeaways?.length > 0 && (
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#0B2A6B] mb-3">
+                    <Sparkles className="w-4 h-4 text-[#FBBF24]" />
+                    Points clés à retenir
+                  </div>
+                  <ul className="space-y-2">
+                    {selectedPost.keyTakeaways.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2 text-sm text-slate-700">
+                        <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Footer CTA */}
+              <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <a
+                  href={`https://wa.me/237691862447?text=${encodeURIComponent(`Bonjour Global Softworks Innovation ! Je viens de lire votre article "${selectedPost.title}" et j'aimerais échanger avec votre équipe.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm transition-all shadow-sm"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Discuter de ce sujet sur WhatsApp
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSelectedPost(null)}
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+                >
+                  Fermer l'article
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
