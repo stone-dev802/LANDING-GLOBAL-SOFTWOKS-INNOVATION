@@ -889,7 +889,7 @@ export const teamMembers = [
     projectsCount: "Infrastructures Déployées",
     desc: "Ingénieure en travaux informatiques spécialisée en réseaux et systèmes. Experte dans le dimensionnement, le câblage d'infrastructures d'entreprise et l'intégration de solutions modernes de vidéosurveillance connectée.",
     fullBio: "Connue sous le prénom Alexias, Ombala Fernande Alexias est ingénieure en travaux informatiques option Réseau, Système & Télécommunications. Spécialiste de terrain et de la mise en œuvre pratique, elle conçoit et maintient des architectures réseaux fiables, performantes et sécurisées adaptées aux contraintes des entreprises. De l'audit d'infrastructures au câblage structuré en baie de brassage, en passant par le paramétrage de routeurs/switchs managés et l'installation complète de parcs de vidéosurveillance IP avec monitoring en temps réel, elle assure une connectivité continue et un environnement informatique rigoureusement protégé.",
-    image: "/team/alexias.png",
+    image: "/team/alexias.jpg",
     linkedin: "#",
     github: "#",
     email: "contact@globalsoftworks-innovation.com",
